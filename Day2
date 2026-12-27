@@ -44,3 +44,42 @@ class Solution {
         return maxSum;
     }
 }
+
+Question 3:
+Leetcode 169. Majority Element:
+
+class Solution {
+    public int majorityElement(int[] nums) {
+        int candidate = nums[0];
+        int count=1;
+        for(int i=1 ;i<nums.length;i++){
+                if(candidate == nums[i]){
+                    count++;
+                }
+                else{
+                    count--;
+                }
+                if(count==0){
+                    candidate = nums[i];
+                    count =1;
+                }
+            }
+        return candidate;
+    }
+}
+
+Question 4:
+Leetcode 268. Missing Number:
+
+class Solution {
+    public int missingNumber(int[] nums) {
+        int n = nums.length;
+        int sum = n * (n + 1) / 2;
+
+        for (int i = 0; i < n; i++) {
+            sum -= nums[i];
+        }
+
+        return sum;
+    }
+}
