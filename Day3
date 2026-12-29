@@ -30,3 +30,64 @@ class Solution {
         return water;
     }
 }
+
+Question 2:
+Leetcode 242. Valid Anagram:
+
+class Solution {
+    public boolean isAnagram(String s, String t) {
+        if (s.length() != t.length()) {
+            return false;
+        }
+
+        int[] count = new int[26];
+
+        for (int i = 0; i < s.length(); i++) {
+            count[s.charAt(i) - 'a']++;
+            count[t.charAt(i) - 'a']--;
+        }
+
+        for (int value : count) {
+            if (value != 0) {
+                return false;
+            }
+        }
+
+        return true;
+    }
+}
+
+Question 3:
+Leetcode 796. Rotate String:
+
+class Solution {
+    public boolean rotateString(String s, String goal) {
+        if(s.length() != goal.length()){
+            return false;
+        }
+        String doubleS = s+s;
+        
+        if(doubleS.contains(goal)){
+            return true;
+        }
+        return false;
+    }
+}
+
+Question 4:
+Leetcode 392. Is Subsequence:
+
+class Solution {
+    public boolean isSubsequence(String s, String t) {
+        int first = 0;
+        int second = 0;
+
+        while(first<s.length() && second<t.length()){
+            if(s.charAt(first)== t.charAt(second)){
+                first++;
+            }
+            second++;
+        }
+        return first == s.length();
+    }
+}
