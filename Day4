@@ -1,0 +1,168 @@
+Question 1:
+Leetcode 206. Reverse Linked List:
+
+class Solution {
+    public ListNode reverseList(ListNode head) {
+        ListNode prev = null;
+        ListNode curr = head;
+
+        while(curr != null){
+            ListNode next = curr.next ;
+            curr.next = prev;
+            prev = curr;
+            curr = next;
+        }
+        return prev;
+    }
+}
+
+Question 2:
+Leetcode 876. Middle of the Linked List:
+
+class Solution {
+    public ListNode middleNode(ListNode head) {
+        ListNode slow = head;
+        ListNode fast = head;
+
+        while(fast != null && fast.next != null){
+            slow = slow.next;
+            fast = fast.next.next;
+        }
+        return slow;
+    }
+}
+
+Question 3:
+Leetcode 141. Linked List Cycle:
+
+public class Solution {
+    public boolean hasCycle(ListNode head) {
+    ListNode slow = head;
+    ListNode fast = head;
+
+        while(fast != null &&    fast.next != null){
+            slow = slow.next;
+            fast = fast.next.next;
+            if(slow ==fast){
+                return true;
+            }
+        }
+    return false;
+    }
+}
+
+Question 4:
+Leetcode 142. Linked List Cycle II:
+
+public class Solution {
+    public ListNode detectCycle(ListNode head) {
+        ListNode slow = head;
+        ListNode fast = head;
+
+        while(fast != null && fast.next != null){
+            slow = slow.next;
+            fast = fast.next.next;
+
+            if(slow == fast){
+                slow = head;
+                while(slow != fast){
+                    slow = slow.next;
+                    fast = fast.next;
+                }
+                return slow;
+            }
+        }
+        return null;
+    }
+}
+
+Question 5:
+Leetcode 2095. Delete the Middle Node of a Linked List:
+
+class Solution {
+    public ListNode deleteMiddle(ListNode head) {
+
+        if(head == null || head.next == null){
+            return null;
+        }
+
+       ListNode slow = head;
+       ListNode fast = head;
+       ListNode prev = null;
+
+       while(fast!=null && fast.next!=null){
+        prev = slow;
+        slow = slow.next;
+        fast = fast.next.next;
+       }
+       
+       prev.next = slow.next;
+       return head;
+    }
+}
+
+Question 6:
+Leetcode 160. Intersection of Two Linked Lists:
+
+public class Solution {
+    public ListNode getIntersectionNode(ListNode headA, ListNode headB) {
+        ListNode Modiji = headA;
+        ListNode RahulBhai = headB;
+
+        while (Modiji != RahulBhai) {
+            Modiji = (Modiji == null) ? headB : Modiji.next;
+            RahulBhai = (RahulBhai == null) ? headA : RahulBhai.next;
+        }
+
+        return Modiji;
+    }
+}
+
+Question 7:
+Leetcode 83. Remove Duplicates from Sorted List:
+
+class Solution {
+    public ListNode deleteDuplicates(ListNode head) {
+
+        if (head == null) {
+            return null;
+        }
+        
+        ListNode temp = head;
+        
+
+        while(temp!=null && temp.next!=null){
+            if(temp.val == temp.next.val){
+                temp.next = temp.next.next;
+            }
+            else{
+                temp = temp.next;
+            }
+        }
+        return head;
+    }
+}
+
+Question 8:
+Leetcode 82. Remove Duplicates from Sorted List II:
+
+class Solution {
+    public ListNode deleteDuplicates(ListNode head) {
+        ListNode dummy = new ListNode(0);
+        dummy.next = head;
+        ListNode prev = dummy;
+        while(head!=null){
+            if(head.next != null && head.val == head.next.val){
+                while(head.next !=null && head.val == head.next.val){
+                    head = head.next;
+                }
+                prev.next = head.next;
+            }else{
+                    prev = prev.next;
+                }
+            
+            head = head.next;
+        }
+        return dummy.next;
+    }
+}
