@@ -1,0 +1,143 @@
+Question 1:
+Leetcode 1047. Remove All Adjacent Duplicates In String:
+
+class Solution {
+    public String removeDuplicates(String s) {
+        Stack<Character>st=new Stack<>();
+        for(char c : s.toCharArray()){
+            if(!st.empty() && st.peek()==c){
+                st.pop();
+            }else{
+                st.push(c);
+            }
+        }
+        StringBuilder result=new StringBuilder();
+        while(!st.empty()){
+            result.append(st.pop());
+        }
+        return result.reverse().toString();
+    }
+}
+
+Question 2: 
+GFG - Next Greater Element:
+
+class Solution {
+    public ArrayList<Integer> nextLargerElement(int[] arr) {
+        ArrayList<Integer> ans = new ArrayList<>();
+        int n = arr.length;
+        Stack<Integer> st = new Stack<>();
+        
+        for(int i = 0; i < n; i++) {
+            ans.add(-1);
+        }
+        for(int i = n - 1; i >= 0; i--){
+            while(!st.isEmpty() && st.peek() <= arr[i]){
+                st.pop();
+            }
+            if(!st.isEmpty()){
+                ans.set(i, st.peek());
+            }
+            st.push(arr[i]);
+        }
+        return ans;
+    }
+}
+
+Question 3:
+Leetcode 20. Valid Parentheses:
+
+class Solution {
+    public boolean isValid(String s) {
+
+        Stack<Character> stack = new Stack<>();
+
+        for(int i = 0; i < s.length(); i++) {
+
+            char c = s.charAt(i);
+
+            if(c == '(' || c == '[' || c == '{') {
+                stack.push(c);
+            }
+            else {
+
+                if(stack.isEmpty()) {
+                    return false;
+                }
+
+                char top = stack.pop();
+
+                if(c == ')' && top != '(') {
+                    return false;
+                }
+
+                if(c == ']' && top != '[') {
+                    return false;
+                }
+
+                if(c == '}' && top != '{') {
+                    return false;
+                }
+            }
+        }
+
+        return stack.isEmpty();
+    }
+}
+
+Question 4:
+Leetcode 150. Evaluate Reverse Polish Notation:
+
+class Solution {
+    public int evalRPN(String[] tokens) {
+        Stack<Integer> st = new Stack<>();
+        for(int i = 0 ; i<tokens.length; i++){
+            if(tokens[i].equals("+")){
+                int first = st.pop();
+                int second = st.pop();
+                st.push(second + first);
+            }
+            else if(tokens[i].equals("-")){
+                int first = st.pop();
+                int second = st.pop();
+                st.push(second - first);
+            }
+            else if(tokens[i].equals("*")){
+                int first = st.pop();
+                int second = st.pop();
+                st.push(second * first);;
+            }
+            else if(tokens[i].equals("/")){
+                int first = st.pop();
+                int second = st.pop();
+                st.push(second / first);
+            }
+            else{
+                st.push(Integer.parseInt(tokens[i]));
+            }
+        }
+        return st.peek();
+    }
+}
+
+Quesiton 5:
+Leetcode 739. Daily Temperatures:
+
+class Solution {
+    public int[] dailyTemperatures(int[] temperatures) {
+       Stack<Integer> st = new Stack<>();;
+       int n = temperatures.length;
+       int[]arr = new int[n];
+
+     for(int i = n-1;i>=0;i--){
+        while(!st.isEmpty() && temperatures[i] >= temperatures[st.peek()]){
+            st.pop();
+        }
+        if(!st.isEmpty()){
+            arr[i] = st.peek() - i;
+        }
+        st.push(i);
+     }
+     return arr;
+    }
+}
